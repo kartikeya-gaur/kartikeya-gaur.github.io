@@ -62,7 +62,6 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-h);
-  zoom: 0.8; /* bakes in the "80% zoom" look so it's the default at 100% */
 }
 
 body {
@@ -96,7 +95,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--pad-x);
+  /* line nav up with the centred content column on wide screens */
+  padding: 0 max(var(--pad-x), calc((100% - var(--max-w)) / 2 + var(--pad-x)));
   z-index: 1000;
   transition: border-color 0.3s, background 0.3s;
 }
@@ -206,7 +206,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 /* ── One-liner tagline ── */
 .hero-tagline {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--ink-light);
   line-height: 1.55;
   margin-bottom: 28px;
@@ -334,12 +334,15 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 ───────────────────────────────────────── */
 .research-lead {
   max-width: 700px;
-  font-size: 0.8rem;
-  font-weight: 300;
+  font-size: 0.95rem;
+  font-weight: 400;
   color: var(--ink-mid);
-  line-height: 1.82;
+  line-height: 1.75;
   margin-bottom: 24px;
 }
+
+.research-lead p { margin-bottom: 0.9em; }
+.research-lead p:last-child { margin-bottom: 0; }
 
 .research-tags {
   display: flex;
