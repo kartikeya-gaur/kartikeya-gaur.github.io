@@ -6,6 +6,7 @@
 const INDIA_BOUNDS = [[-38, 60], [37, 155]]; // extended to include Sydney, AU
 const map = L.map("map", {
   zoomControl: true,
+  scrollWheelZoom: false, // let the page scroll past the map; use +/- or pinch to zoom
   maxBounds: INDIA_BOUNDS,
   maxBoundsViscosity: 1.0
 }).fitBounds(INDIA_BOUNDS);
