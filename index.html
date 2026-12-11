@@ -18,7 +18,7 @@ href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=2026-12-11">
+  <link rel="stylesheet" href="style.css?v=2026-12-11b">
   <script>
     /* Apply the saved theme before first paint to avoid a light-mode flash */
     try {
@@ -188,29 +188,30 @@ href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64
         </template>
       </article>
 
-      <!-- B · Semiring Dijkstra -->
+      <!-- B · EV charging network optimisation (OR) -->
       <article class="btile btile--b">
-        <div class="btile-visual has-img">
-          <img src="assets/img/5_dijkstra.png" alt="Multimodal route on the Bengaluru road and bus network" loading="lazy">
-          <span class="btile-badge">(min, +)</span>
+        <div class="btile-visual has-img fit-contain" style="--img-bg:#fff;">
+          <img src="assets/img/6_ev_or.png" alt="Bar chart of the RL policy's mean gap to the MILP optimum, by number of EVs" loading="lazy">
+          <span class="btile-badge">0.85% gap</span>
         </div>
         <div class="btile-body">
-          <span class="btile-chip">Algorithms</span>
-          <h3><button class="btile-open" type="button">Semiring Dijkstra for Multimodal Routing</button></h3>
-          <p class="btile-blurb">One Dijkstra, swappable cost algebras.</p>
+          <span class="btile-chip">Operations research</span>
+          <h3><button class="btile-open" type="button">EV Charging Network Optimisation</button></h3>
+          <p class="btile-blurb">MILP vs attention-based RL for fixed stations and mobile vans.</p>
         </div>
         <template class="btile-more">
-          <img src="assets/img/5_dijkstra.png" alt="Multimodal route on the Bengaluru road and bus network">
-          <h3>Semiring-Based Dijkstra for Multimodal Route Planning</h3>
-          <p class="pcard-stat-line"><strong>(min, +)</strong> · one Dijkstra, swappable cost algebras</p>
-          <ul class="pcard-chips"><li>Algorithms</li><li>Network science</li></ul>
+          <img src="assets/img/6_ev_or.png" alt="Bar chart of the RL policy's mean gap to the MILP optimum, by number of EVs" class="on-white">
+          <h3>EV Charging Network Optimisation</h3>
+          <p class="pcard-meta">Two-person team, Operations Research for Mobility (CP 320), IISc</p>
+          <p class="pcard-stat-line"><strong>0.85%</strong> · RL policy's gap to the MILP cost, about 1,170&times; faster</p>
+          <ul class="pcard-chips"><li>Operations research</li><li>MILP</li><li>Reinforcement learning</li></ul>
           <p class="pcard-desc">
-            An algebraic routing engine in Python that unifies road and BMTC bus networks into a single
-            category-theoretic graph. A generalised Dijkstra algorithm finds optimal paths under
-            interchangeable semirings for distance, time, fare, safety, or lexicographic combinations.
+            A Gurobi MILP that assigns daily EV charging requests to fixed stations or routed mobile
+            vans for a segmented EV market. A multi-head attention-based RL policy came within 0.85%
+            of the MILP cost while running about 1,170&times; faster, across 560 instances.
           </p>
           <div class="pcard-actions">
-            <a class="pbtn pbtn--primary" href="https://kartikeya-gaur.github.io/assets/pdf/SL203_Project_Report_Kartikeya_Gaur_26371.pdf" target="_blank" rel="noopener">Read report</a>
+            <a class="pbtn pbtn--primary" href="https://github.com/yakshith025/Operation-Research-Project" target="_blank" rel="noopener">GitHub</a>
           </div>
         </template>
       </article>
@@ -575,7 +576,7 @@ href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64
 
 <!-- SCRIPTS -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="map-projects.js?v=2026-12-11"></script>
+<script src="map-projects.js?v=2026-12-11b"></script>
 
 <script>
   /* Mobile navigation toggle */
