@@ -648,7 +648,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   gap: 18px;
 }
 
-/* Top row: narrow → wide.  Bottom row: wide, wide, narrow. */
+/* Lead row: thesis, ICESat-2, UHI.  Then narrow → wide, and wide, wide, narrow. */
+.btile--t { grid-column: span 10; }
+.btile--i { grid-column: span 7; }
+.btile--u { grid-column: span 7; }
 .btile--a { grid-column: span 5; }
 .btile--b { grid-column: span 6; }
 .btile--c { grid-column: span 6; }
@@ -776,7 +779,28 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   text-wrap: balance;
 }
 
-.btile--d h3, .btile--e h3, .btile--f h3 { font-size: 1.18rem; }
+.btile--d h3, .btile--e h3, .btile--f h3, .btile--t h3 { font-size: 1.18rem; }
+
+/* Report / code links shown directly on the tile */
+.btile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 6px;
+}
+
+.btile-links a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--pc-accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--pc-accent) 35%, transparent);
+}
+
+.btile-links a::after { content: " ↗"; }
+.btile-links a:hover { border-bottom-color: var(--pc-accent); }
 
 /* The title button is the accessible control; the whole tile is clickable too */
 .btile-open {
@@ -953,8 +977,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 /* ── Responsive ── */
 @media (max-width: 960px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 300px; }
-  .btile--a, .btile--b, .btile--c, .btile--g { grid-column: span 1; }
-  .btile--d, .btile--e, .btile--f { grid-column: span 2; }
+  .btile--a, .btile--b, .btile--c, .btile--g,
+  .btile--i, .btile--u { grid-column: span 1; }
+  .btile--d, .btile--e, .btile--f, .btile--t { grid-column: span 2; }
   /* priority order on smaller screens */
   .btile--d { order: 1; } .btile--e { order: 2; } .btile--f { order: 3; }
   .btile--b { order: 4; } .btile--c { order: 5; } .btile--a { order: 6; } .btile--g { order: 7; }
@@ -963,7 +988,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @media (max-width: 560px) {
   .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .btile--a, .btile--b, .btile--c, .btile--d,
-  .btile--e, .btile--f, .btile--g { grid-column: 1 / -1; }
+  .btile--e, .btile--f, .btile--g,
+  .btile--t, .btile--i, .btile--u { grid-column: 1 / -1; }
   .btile-visual { aspect-ratio: 16 / 10; flex: none; }
   .btile-visual:not(.has-img) { aspect-ratio: auto; min-height: 120px; }
   .pdialog-content { padding: 22px 20px 24px; }

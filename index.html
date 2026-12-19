@@ -18,7 +18,7 @@ href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=2026-12-11c">
+  <link rel="stylesheet" href="style.css?v=2026-12-19a">
   <script>
     /* Apply the saved theme before first paint to avoid a light-mode flash */
     try {
@@ -32,11 +32,11 @@ href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64
 <!-- NAVIGATION -->
 <nav class="site-nav" id="site-nav">
   <ul class="nav-links" id="nav-links">
-    <li><a href="#">About</a></li>
+    <li><a href="#top">About</a></li>
     <li><a href="#talks">Talks</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
-    <li><a href="https://kartikeya-gaur.github.io/assets/pdf/111226_CV_Kartikeya_Gaur.pdf" target="_blank" rel="noopener">CV</a></li>
+    <li><a href="https://kartikeya-gaur.github.io/assets/pdf/CV_Kartikeya_Gaur.pdf" target="_blank" rel="noopener">CV</a></li>
     <li><button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
   <i class="fas fa-moon"></i>
 </button></li>
@@ -217,10 +217,85 @@ href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64
   <div class="section-inner">
     <header class="section-header">
       <span class="section-label">Selected Work</span>
-      <p class="section-hint">Click a tile for the full story and links.</p>
+      <p class="section-hint">Click a tile for the full story.</p>
     </header>
 
     <div class="bento">
+
+      <!-- T · M.Tech thesis (wide, lead) -->
+      <article class="btile btile--t">
+        <div class="btile-visual" style="--ox:15%; --oy:110%;">
+          <span class="btile-stat">4.97&times;</span>
+        </div>
+        <div class="btile-body">
+          <span class="btile-chip">Transit modelling · M.Tech thesis</span>
+          <h3><button class="btile-open" type="button">Scalable Public Transit Assignment</button></h3>
+          <p class="btile-blurb">Adapting an agent-based transit assignment model to Bengaluru's morning peak, on the GPU.</p>
+        </div>
+        <template class="btile-more">
+          <h3>Scalable Public Transit Assignment</h3>
+          <p class="pcard-meta">M.Tech thesis, CiSTUP, IISc, under Prof. Tarun Rambha and Prof. Abdul Rawoof Pinjari · in progress</p>
+          <p class="pcard-stat-line"><strong>4.97&times;</strong> · faster route search after porting it to CUDA</p>
+          <ul class="pcard-chips"><li>Transit assignment</li><li>Agent-based modelling</li><li>CUDA</li></ul>
+          <p class="pcard-desc">
+            Adapted an agent-based C++ transit assignment model to Bengaluru's morning peak, about
+            1.8 million trips, for an open-source transportation planning tool. Compared with BMRCL
+            metro ticket data, the simulated system-wide metro total is within 3%. The route search
+            now runs on the GPU (CUDA), 4.97&times; faster.
+          </p>
+        </template>
+      </article>
+
+      <!-- I · ICESat-2 river discharge and bathymetry -->
+      <article class="btile btile--i">
+        <div class="btile-visual" style="--ox:85%; --oy:-10%;">
+          <span class="btile-stat">~6%</span>
+        </div>
+        <div class="btile-body">
+          <span class="btile-chip">Remote sensing · IIRS, ISRO</span>
+          <h3><button class="btile-open" type="button">River Discharge and Bathymetry from ICESat-2</button></h3>
+          <p class="btile-blurb">An automated pipeline from satellite lidar photons to river depth and discharge.</p>
+        </div>
+        <template class="btile-more">
+          <h3>River Discharge and Bathymetry from ICESat-2</h3>
+          <p class="pcard-meta">Junior Research Fellow, IIRS (ISRO), Dehradun, Sept 2024 – Jul 2025</p>
+          <p class="pcard-stat-line"><strong>~6%</strong> · deviation from ADCP field measurements at 12 Ganga sites</p>
+          <ul class="pcard-chips"><li>Remote sensing</li><li>Satellite lidar</li><li>Hydrology</li></ul>
+          <p class="pcard-desc">
+            Independently built an automated framework that estimates river discharge and bathymetry
+            from ICESat-2 altimetry, using DBSCAN and Piecewise NLSB. Validated against ADCP data at
+            12 sites on the Ganga, with about 6% deviation. Part of the NICES project.
+          </p>
+          <div class="pcard-actions">
+            <a class="pbtn pbtn--primary" href="https://kartikeya-gaur.github.io/assets/pdf/IIRS_work_report.pdf" target="_blank" rel="noopener">Work report</a>
+          </div>
+        </template>
+      </article>
+
+      <!-- U · Urban heat island, Chandigarh -->
+      <article class="btile btile--u">
+        <div class="btile-visual" style="--ox:50%; --oy:50%;">
+          <span class="btile-stat">20 yrs</span>
+        </div>
+        <div class="btile-body">
+          <span class="btile-chip">Remote sensing · B.Tech</span>
+          <h3><button class="btile-open" type="button">Urban Heat Island of Chandigarh, 2003–2023</button></h3>
+          <p class="btile-blurb">Two decades of Landsat thermal data in Google Earth Engine.</p>
+        </div>
+        <template class="btile-more">
+          <h3>Intra-Urban Heat Island of Chandigarh, 2003–2023</h3>
+          <p class="pcard-meta">B.Tech final-year project, team of four, NIT Hamirpur, under Dr. Chander Prakash</p>
+          <p class="pcard-stat-line"><strong>20 years</strong> · of land surface temperature, 2003 to 2023</p>
+          <ul class="pcard-chips"><li>Remote sensing</li><li>Google Earth Engine</li><li>Urban heat</li></ul>
+          <p class="pcard-desc">
+            Mapped how Chandigarh's urban heat island changed from 2003 to 2023 using Landsat
+            thermal data in Google Earth Engine.
+          </p>
+          <div class="pcard-actions">
+            <a class="pbtn pbtn--primary" href="https://kartikeya-gaur.github.io/assets/pdf/final%20year%20project_done.pdf" target="_blank" rel="noopener">Read report</a>
+          </div>
+        </template>
+      </article>
 
       <!-- A · Convex travel demand (narrow) -->
       <article class="btile btile--a">
@@ -499,7 +574,7 @@ href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64
         <span class="pub-year">2025</span>
         <div class="pub-body">
           <p class="pub-title">Advancing India's Inland Waterbodies Monitoring with focus on SWOT mission</p>
-          <p class="pub-venue">Oral presentation · 2025 SWOT Science Team Meeting</p>
+          <p class="pub-venue">Oral presentation (co-author) · 2025 SWOT Science Team Meeting</p>
           <div class="pub-links">
             <a href="https://scholar.google.com/citations?user=7cbSnFAAAAAJ&hl=en&oi=sra" target="_blank" rel="noopener">Google Scholar</a>
           </div>
@@ -608,6 +683,19 @@ href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64
   const pdialog = document.getElementById('pdialog');
   const pdContent = pdialog?.querySelector('.pdialog-content');
   document.querySelectorAll('.btile').forEach(tile => {
+    /* show the tile's report/code links on the tile itself, not only in the dialog */
+    const links = tile.querySelectorAll('template.btile-more')[0]?.content.querySelectorAll('.pcard-actions a');
+    if (links?.length) {
+      const row = document.createElement('div');
+      row.className = 'btile-links';
+      links.forEach(a => {
+        const l = a.cloneNode(true);
+        l.className = '';
+        l.addEventListener('click', e => e.stopPropagation());
+        row.append(l);
+      });
+      tile.querySelector('.btile-body').append(row);
+    }
     const open = () => {
       const tpl = tile.querySelector('template.btile-more');
       if (!tpl || !pdialog) return;
