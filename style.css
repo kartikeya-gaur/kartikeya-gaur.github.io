@@ -1674,3 +1674,132 @@ p { text-wrap: pretty; }
   font-style: italic;
   color: var(--ink-light);
 }
+
+
+/* ─────────────────────────────────────────
+   15. ERGONOMICS: headings, readable sizes, contrast, targets
+   (overrides earlier rules; based on a survey of academic portfolios
+    and a WCAG contrast / target-size audit, Dec 2026)
+───────────────────────────────────────── */
+
+/* Every section heading: one serif, sentence-case h2 style */
+.section-label {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-label.on-dark { color: #F4EDE3; border-bottom-color: rgba(244, 237, 227, 0.2); }
+.map-header-left { flex: 1; }
+
+/* Leads under headings: same size and tone everywhere */
+.section-hint, .talks-lead { margin-top: 0.6rem; font-size: 1rem; color: var(--ink-mid); }
+.talks-lead { font-style: italic; font-family: var(--font-display); }
+
+/* Readable bio measure */
+.research-lead { max-width: 66ch; font-size: 1rem; }
+.hero-tagline { font-size: 1rem; }
+
+/* Sans instead of spaced mono caps for small labels; 14px floor */
+.btile-chip, .talk-level {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+}
+.btile-badge {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.btile-blurb { font-size: 0.9375rem; color: var(--ink-mid); }
+.pcard-chips li { font-size: 0.875rem; }
+.pcard-meta { font-size: 0.9375rem; }
+
+.btile-links { gap: 2px 16px; }
+.btile-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+}
+
+.pub-year {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--ink-light);
+  font-variant-numeric: tabular-nums;
+}
+.pub-title { font-size: 1.125rem; }
+.pub-authors { font-size: 0.9375rem; }
+.pub-venue { font-size: 0.9375rem; color: var(--ink-light); }
+.pub-links a {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 5px 14px;
+  min-height: 32px;
+}
+.hero-address { font-size: 0.875rem; color: var(--ink-light); }
+
+/* Body rhythm */
+body { line-height: 1.65; }
+
+/* Click / tap targets */
+.nav-links a { display: inline-block; padding: 10px 4px; font-size: 0.9375rem; }
+#theme-toggle { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.nav-burger { min-width: 44px; min-height: 44px; }
+.pdialog-close { width: 44px; height: 44px; }
+.hero-links-row a { min-width: 40px; min-height: 40px; justify-content: center; }
+.hero-links-row i { font-size: 1.25rem; }
+.mini-footer a { width: 36px; height: 36px; }
+
+/* Keyboard focus everywhere, and a skip link */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10001;
+  padding: 10px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.skip-link:focus { top: 12px; }
+
+/* Light-mode contrast */
+:root { --ink-faint: #857970; }
+
+/* Dark-mode contrast */
+[data-theme="dark"] {
+  --terrain: #7FB395;
+  --accent: #C9946F;
+  --ink-faint: #9A8F87;
+}
+.map-section { background: #1C1714; }
+.map-intro-text { color: rgba(244, 237, 227, 0.75); }
+[data-theme="dark"] .pbtn--primary { color: #16120f; }
+[data-theme="dark"] .pub-links a:hover { color: #16120f; }
+@media (max-width: 768px) {
+  .nav-links { background: var(--cream) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btile:hover, .mini-footer a:hover { transform: none; }
+  #scroll-progress { transition: none; }
+}
+#theme-toggle { color: var(--ink-light); }
+#theme-toggle:hover { color: var(--ink); }
